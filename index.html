@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-(function(){var t;try{t=localStorage.getItem('cumshot-theme')}catch(e){}
+(function(){var t;try{t=localStorage.getItem('cayoco-theme')}catch(e){}
 if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
 document.documentElement.setAttribute('data-theme',t)})();
 </script>
-<title>Copure — карточки</title>
+<title>CAYO’CO — карточки</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" id="themeColor" content="#f7f7f2">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2">
@@ -16,7 +16,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Copure">
+<meta name="apple-mobile-web-app-title" content="CAYO’CO">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -394,7 +394,7 @@ textarea.field{border-radius:20px;resize:vertical;min-height:84px;line-height:1.
 }
 #doneAdd{margin-top:26px}
 #doneAdd[hidden]{display:none}
-#quiz.blank .srcbar,#quiz.blank .seg,#quiz.blank .bar,#quiz.blank .left{display:none}
+#quiz.blank .srcbar,#quiz.blank #fltChips,#quiz.blank .seg,#quiz.blank .bar,#quiz.blank .left{display:none}
 #scopeList:not(.editing) .qa-card:not(.open) .qa-side{display:none}
 #scopeList:not(.editing) .qa-card:not(.open){grid-template-columns:1fr 1fr}
 @media(max-width:680px){#scopeList:not(.editing) .qa-card:not(.open){grid-template-columns:1fr}}
@@ -416,11 +416,54 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
 .pick-opt{width:100%;padding:14px 18px;border-radius:16px;border:1px solid var(--grey);background:var(--white);text-align:left;font-size:16px;font-weight:500;overflow-wrap:anywhere;transition:border-color .2s,background .2s}
 .pick-opt:hover,.pick-opt:focus-visible{border-color:var(--black);background:var(--paper);outline:0}
 .pick-head{padding:8px 4px 0;font-size:13px;opacity:.5}
+/* --- логотип CAYO’CO --- */
+.logo .f{letter-spacing:.07em}
+.logo .f .ap{position:relative;left:0;top:-.02em;height:auto;display:inline;margin:0 .08em 0 .02em;font-size:1.08em;transition:none}
+/* --- квиз: фильтры и высота карточки --- */
+.fchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:760px}
+.fchip{padding:7px 12px;border-radius:999px;border:1px solid var(--grey);background:var(--white);font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.fchip em{font-style:normal;opacity:.55;margin-left:3px}
+.fchip:hover{border-color:var(--black)}
+.fchip[aria-pressed=true]{background:var(--black);border-color:var(--black);color:var(--white)}
+.rates{visibility:hidden}
+.rates.on{visibility:visible}
+@media(max-width:680px){
+  .scene{height:clamp(200px,calc(100vh - 560px),400px);height:clamp(200px,calc(100dvh - 560px),400px)}
+  .quiz,.stage{gap:12px}
+  .fchip{padding:6px 11px}
+}
+/* --- вкладка «Карточки» --- */
+.hub-head[hidden]{display:none}
+.round-btn{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--white);transition:transform .25s,background .2s,color .2s}
+.round-btn:hover{background:var(--lilac);color:var(--on-lilac);transform:rotate(90deg)}
+.round-btn .ico{width:22px;height:22px;stroke-width:2}
+.icon-btn.lg{width:42px;height:42px;opacity:1;border:1px solid var(--grey);background:var(--white)}
+.icon-btn.lg:hover{border-color:var(--black)}
+.scope-head{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:10px 0 18px}
+.scope-top{display:flex;align-items:center;justify-content:space-between}
+.scope-head h2{flex:none;width:100%}
+.pill.wide{width:100%}
+.tile{min-height:140px}
+#scopeChips{justify-content:flex-start;margin:14px 0 6px}
+.crow{display:flex;align-items:center;gap:14px;padding:16px 6px;border-bottom:1px solid var(--grey);cursor:pointer;transition:background .15s}
+.crow:hover{background:var(--paper)}
+.crow .cr{flex:1;min-width:0;font-weight:500;overflow-wrap:anywhere}
+.crow .ce{flex:1;min-width:0;text-align:right;opacity:.55;overflow-wrap:anywhere}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.hard{background:var(--wine)}
+.dot.easy{background:#5a9e84}
+#scopeList{display:flex;flex-direction:column;gap:0;margin-top:6px}
+#scopeList .qa-card{margin:10px 0}
+.fab{position:fixed;right:max(18px,calc(50% - 530px));bottom:calc(22px + env(safe-area-inset-bottom));z-index:20;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--black);color:var(--white);box-shadow:0 10px 28px var(--shadow);transition:transform .2s,background .2s,color .2s}
+.fab[hidden]{display:none}
+.fab:hover{background:var(--lilac);color:var(--on-lilac);transform:scale(1.06)}
+.fab .ico{width:24px;height:24px;stroke-width:2}
+.pick-opt.danger{color:var(--wine)}
 </style>
 </head>
 <body class="loading">
 <header>
-  <div class="logo" id="logo" title="Copure / beta"><span class="f">Copure</span><span class="b">beta</span></div>
+  <div class="logo" id="logo" title="CAYO’CO / beta"><span class="f">CAYO<span class="ap">’</span>CO</span><span class="b">beta</span></div>
   <nav role="tablist">
     <button role="tab" id="tab-quiz" aria-selected="true">Учить</button>
     <button role="tab" id="tab-cards" aria-selected="false">Карточки</button>
@@ -447,6 +490,8 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
     <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></symbol>
   </svg>
@@ -484,6 +529,12 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
       </div>
     </div>
 
+    <div class="fchips" id="fltChips" role="group" aria-label="Что учить">
+      <button class="fchip" data-f="due" aria-pressed="true">Сегодня <em></em></button>
+      <button class="fchip" data-f="all" aria-pressed="false">Все <em></em></button>
+      <button class="fchip" data-f="hard" aria-pressed="false">Трудные <em></em></button>
+      <button class="fchip" data-f="easy" aria-pressed="false">Лёгкие <em></em></button>
+    </div>
     <div class="seg" role="group" aria-label="Язык лицевой стороны">
       <button id="langRu" aria-pressed="true">RU</button>
       <button id="langEn" aria-pressed="false">EN</button>
@@ -493,9 +544,9 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
 
     <div class="stage" id="stage">
       <div class="scene">
-        <div class="card" id="card" tabindex="0" aria-label="Карточка. После оценки нажми, чтобы перейти к следующей">
-          <div class="face light" id="front"><span class="tag" id="frontTag"></span><div class="t" id="frontText"></div><div class="ipa" id="frontIpa"></div><span class="hint">выбери оценку ниже, чтобы увидеть ответ</span></div>
-          <div class="face dark back" id="back"><span class="tag" id="backTag"></span><div class="t" id="backText"></div><div class="ipa" id="backIpa"></div><div class="note" id="noteText" hidden></div><span class="hint" style="color:inherit">нажми на карточку — дальше</span></div>
+        <div class="card" id="card" tabindex="0" aria-label="Карточка. Нажми, чтобы увидеть ответ, затем оцени">
+          <div class="face light" id="front"><span class="tag" id="frontTag"></span><div class="t" id="frontText"></div><div class="ipa" id="frontIpa"></div><span class="hint">нажми на карточку, чтобы увидеть ответ</span></div>
+          <div class="face dark back" id="back"><span class="tag" id="backTag"></span><div class="t" id="backText"></div><div class="ipa" id="backIpa"></div><div class="note" id="noteText" hidden></div><span class="hint" style="color:inherit">оцени, насколько легко вспомнилось</span></div>
         </div>
       </div>
       <div class="rates" id="rates">
@@ -522,36 +573,33 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
 
   <!-- ============ КАРТОЧКИ ============ -->
   <section id="cardsView" class="hub" hidden>
-    <div class="hub-head">
-      <div class="hub-actions"><button class="pill" id="addCard" type="button">+ Добавить карточку</button><button class="pill solid" id="newList" type="button">+ Создать модуль</button><button class="pill" id="joinGroup" type="button">Ввести код от друга</button></div>
+    <div class="hub-head" id="hubHead">
+      <h1>Карточки</h1>
+      <button class="round-btn" id="plusBtn" type="button" aria-label="Добавить" title="Добавить"><svg class="ico"><use href="#i-plus"/></svg></button>
     </div>
     <div class="scope-head" id="scopeHead" hidden>
-      <button class="pill" id="scopeBack" type="button">Назад</button>
+      <div class="scope-top">
+        <button class="icon-btn lg" id="scopeBack" type="button" aria-label="Назад" title="Назад"><svg class="ico"><use href="#i-back"/></svg></button>
+        <button class="icon-btn lg" id="scopeMenu" type="button" aria-label="Меню модуля" title="Меню модуля"><svg class="ico"><use href="#i-dots"/></svg></button>
+      </div>
       <h2 id="scopeName"></h2>
-      <button class="pill solid" id="scopeLearn" type="button">Учить</button>
+      <button class="pill solid wide" id="scopeLearn" type="button">Учить</button>
+      <div class="members" id="scopeMembers" hidden></div>
     </div>
-    <div class="scope-sub" id="scopeSub" hidden>
-      <button class="pill" id="scopeEdit" type="button">Редактировать</button>
-      <button class="pill" id="scopeInvite" type="button" hidden>Добавить пользователя</button>
-    </div>
-    <div class="members" id="scopeMembers" hidden></div>
-      <form class="qa" id="qaForm" autocomplete="off" novalidate hidden>
-        <div class="qa-card">
-          <button class="qa-x" id="qaClose" type="button" aria-label="Закрыть форму" title="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
-          <div class="qa-cell"><label for="qaRu">Русский</label><textarea id="qaRu" rows="1" placeholder="слово или фраза"></textarea></div>
-          <div class="qa-cell e"><label for="qaEn">English</label><textarea id="qaEn" rows="1" placeholder="перевод"></textarea><textarea class="p" id="qaIpa" rows="1" placeholder="[транскрипция]" aria-label="Транскрипция"></textarea><textarea class="note" id="qaNote" rows="1" placeholder="Заметка / примеры (необязательно)" aria-label="Заметка"></textarea></div>
-          <div class="qa-side add"><button class="pill solid" id="qaBtn" type="submit">Добавить</button></div>
-        </div>
-        <div class="qa-meta"><span class="qa-to"><span id="qaTarget"></span></span><span>Enter — добавить · Shift+Enter — новая строка</span></div>
-      </form>
     <div id="cardsOverview">
       <div class="grid" id="gridLists"></div>
     </div>
     <div class="words-block" id="wordsBlock">
       <div id="cardsScope">
         <label class="search"><svg class="ico"><use href="#i-search"/></svg><input id="scopeSearch" type="search" placeholder="Поиск по словам" aria-label="Поиск по словам" autocomplete="off"></label>
+        <div class="fchips" id="scopeChips" role="group" aria-label="Фильтр слов">
+          <button class="fchip" data-m="all" aria-pressed="true">Все</button>
+          <button class="fchip" data-m="hard" aria-pressed="false">Трудные</button>
+          <button class="fchip" data-m="easy" aria-pressed="false">Лёгкие</button>
+        </div>
         <div id="scopeList"></div>
       </div>
+      <button class="fab" id="scopeFab" type="button" aria-label="Добавить слово" title="Добавить слово"><svg class="ico"><use href="#i-plus"/></svg></button>
     </div>
   </section>
 
@@ -600,7 +648,7 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
 const WORKER_URL = 'https://test.lizabeta.workers.dev';
 const SRC_KEY = 'copure-src';      // последний выбранный список/группа
 const TOKEN_KEY = 'copure-token';  // JWT в localStorage
-const LANG_KEY = 'cumshot-lang';
+const LANG_KEY = 'cayoco-lang';
 
 /* ===== Алгоритм интервального повторения (Anki, SM-2 v2) ===== */
 const DAY=86400000, MIN=60000;
@@ -609,6 +657,9 @@ const RELEARN_STEPS=[10];      // минуты, после «Again» на зре
 const GRAD_IVL=1, EASY_IVL=4;  // дни
 const START_EASE=2.5, MIN_EASE=1.3, EASY_BONUS=1.3, HARD_FACTOR=1.2, MAX_IVL=36500;
 const LEARN_AHEAD=20*MIN;      // карточки с таким близким сроком вернутся в этот же сеанс
+function dueDay(now,days){ // как в Anki: карточка доступна с начала нужного дня (день начинается в 04:00), а не ровно через N×24 ч
+  const d=new Date(now-4*3600000);d.setHours(0,0,0,0);d.setDate(d.getDate()+days);return d.getTime()+4*3600000;
+}
 
 /* card: {status:'new'|'learning'|'review'|'archive', interval (дни), repetitions, ease_factor, due_date (мс)}
    Пока status='learning', repetitions = номер шага обучения. */
@@ -634,7 +685,7 @@ function applyAnkiSM2(card,rating,now=Date.now()){
       else{card.ease_factor=ease+0.15;card.interval=ivl4}
       card.ease_factor=Math.round(card.ease_factor*100)/100;
       card.repetitions=(card.repetitions||0)+1;card.status='review';
-      card.due_date=now+card.interval*DAY;
+      card.due_date=dueDay(now,card.interval);
     }
     return card;
   }
@@ -642,7 +693,7 @@ function applyAnkiSM2(card,rating,now=Date.now()){
   const relearn=(card.interval||0)>0;
   const steps=relearn?RELEARN_STEPS:LEARN_STEPS;
   let step=card.status==='learning'?Math.min(card.repetitions||0,steps.length-1):0;
-  const graduate=days=>{card.status='review';card.interval=days;card.repetitions=1;card.due_date=now+days*DAY};
+  const graduate=days=>{card.status='review';card.interval=days;card.repetitions=1;card.due_date=dueDay(now,days)};
   if(r===1){step=0;card.status='learning';card.repetitions=0;card.due_date=now+steps[0]*MIN}
   else if(r===2){
     const m=(step===0&&steps.length>1)?(steps[0]+steps[1])/2:steps[step];
@@ -664,6 +715,11 @@ function fmtIn(ms){
   return (d/365).toFixed(1)+'y';
 }
 
+function fmtDays(d){
+  if(d<31)return d+'d';
+  if(d<365)return (d/30).toFixed(1)+'mo';
+  return (d/365).toFixed(1)+'y';
+}
 /* ===== Резервная копия слов в IndexedDB (используется ТОЛЬКО когда нет связи с сервером) ===== */
 function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('copure-backup',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbGet(k='cards'){
@@ -679,7 +735,7 @@ function scheduleBackup(){
   clearTimeout(bkTimer);
   bkTimer=setTimeout(()=>{
     if(readOnly)return;
-    idbSet(cards.filter(c=>c.id!=null).map(c=>({id:c.id,list_id:c.list_id,group_id:c.group_id,ru:c.ru,en:c.en,ipa:c.ipa,note:c.note,pos:c.pos,interval:c.interval,repetitions:c.repetitions,ease_factor:c.ease_factor,due_date:c.due_date,status:c.status})));
+    idbSet(cards.filter(c=>c.id!=null).map(c=>({id:c.id,list_id:c.list_id,group_id:c.group_id,ru:c.ru,en:c.en,ipa:c.ipa,note:c.note,pos:c.pos,interval:c.interval,repetitions:c.repetitions,ease_factor:c.ease_factor,due_date:c.due_date,status:c.status,last_grade:c.last_grade})));
     idbSet({lists:DATA.lists,groups:DATA.groups},'meta');
   },1000);
 }
@@ -715,7 +771,7 @@ async function api(path,opt={}){
 }
 
 /* ===== Слова: преобразование данных сервера ===== */
-const blank=o=>({id:null,list_id:null,group_id:null,ru:'',en:'',ipa:'',note:'',pos:0,interval:0,repetitions:0,ease_factor:START_EASE,due_date:0,status:'new',...o});
+const blank=o=>({id:null,list_id:null,group_id:null,ru:'',en:'',ipa:'',note:'',pos:0,interval:0,repetitions:0,ease_factor:START_EASE,due_date:0,status:'new',last_grade:'',...o});
 function parseDue(v){
   if(typeof v==='number')return v;
   if(typeof v==='string'&&v){
@@ -724,8 +780,8 @@ function parseDue(v){
   }
   return 0;
 }
-const fromWord=(w,i)=>blank({id:w.id,list_id:w.list_id||null,group_id:w.group_id||null,ru:w.ru||'',en:w.en||'',ipa:w.ipa||'',note:w.note||'',pos:i*10,interval:Number(w.interval)||0,repetitions:Number(w.repetitions)||0,ease_factor:Number(w.ease_factor)||START_EASE,due_date:parseDue(w.due_date),status:w.status||'new'});
-const srsBody=c=>({interval:c.interval||0,repetitions:c.repetitions||0,ease_factor:c.ease_factor||START_EASE,due_date:c.due_date||0,status:c.status||'new'});
+const fromWord=(w,i)=>blank({id:w.id,list_id:w.list_id||null,group_id:w.group_id||null,ru:w.ru||'',en:w.en||'',ipa:w.ipa||'',note:w.note||'',pos:i*10,interval:Number(w.interval)||0,repetitions:Number(w.repetitions)||0,ease_factor:Number(w.ease_factor)||START_EASE,due_date:parseDue(w.due_date),status:w.status||'new',last_grade:w.last_grade||''});
+const srsBody=c=>({interval:c.interval||0,repetitions:c.repetitions||0,ease_factor:c.ease_factor||START_EASE,due_date:c.due_date||0,status:c.status||'new',last_grade:c.last_grade||''});
 
 /* ===== Сохранение прогресса (PUT /words) ===== */
 function setStatus(s,msg){
@@ -775,29 +831,43 @@ async function poll(first,bg){
   const next=rows.map(r=>{const l=local[r.id];return(l&&(l._busy||l._sdirty||l._tdirty||l._t))?l:r});
   setStatus('ok');
   const srcChanged=ensureSrc();
-  const sig=JSON.stringify([DATA,next.map(c=>[c.id,c.list_id,c.group_id,c.ru,c.en,c.ipa,c.note,c.pos,c.interval,c.repetitions,c.ease_factor,c.due_date,c.status])]);
+  const sig=JSON.stringify([DATA,next.map(c=>[c.id,c.list_id,c.group_id,c.ru,c.en,c.ipa,c.note,c.pos,c.interval,c.repetitions,c.ease_factor,c.due_date,c.status,c.last_grade])]);
   if(sig===lastSig&&!first)return;
   lastSig=sig;cards=next;scheduleBackup();
   renderSrcBar();renderHub();
-  if(first||srcChanged||(curId==null&&!revealed))rebuild();
+  if(first||srcChanged||(curId==null&&!revealed&&$('done').hidden))rebuild();
   else{syncQueue();renderQuiz()}
 }
-async function safePoll(){if(readOnly)return;try{await poll(false,true);if(curId==null&&!revealed&&cards.some(isDue)&&!$('quiz').hidden)rebuild()}catch(e){if(!(e&&e.status===401))setStatus('err')}}
+async function safePoll(){if(readOnly)return;try{await poll(false,true);if(curId==null&&!revealed&&cards.some(isDue)&&$('done').hidden&&!$('quiz').hidden)rebuild()}catch(e){if(!(e&&e.status===401))setStatus('err')}}
 
 /* ===== Квиз ===== */
 const byId=id=>cards.find(c=>c.id===id);
 const inSrc=c=>!!src&&(src.type==='all'||(src.type==='main'?!c.list_id&&!c.group_id:src.type==='list'?c.list_id===src.id:c.group_id===src.id));
 const dueBase=c=>c.id!=null&&c.status!=='archive'&&(c.due_date||0)<=Date.now()&&((c.ru||'')+(c.en||'')).trim();
 const isDue=c=>dueBase(c)&&inSrc(c); // в квиз попадают только слова выбранного списка/группы
+const liveC=c=>c.id!=null&&c.status!=='archive'&&inSrc(c)&&((c.ru||'')+(c.en||'')).trim();
+let flt='due',passCount=0; // flt: 'due' | 'all' | 'hard' | 'easy'
+const inFlt=(c,all)=>flt==='due'?(all||(c.due_date||0)<=Date.now()):flt==='all'?true:c.last_grade===flt;
 let allMode=false; // true — сеанс по всем словам набора (после «Заново»)
-function rebuild(shuffle,all){
-  allMode=!!all;
-  let ids=(all?cards.filter(c=>c.id!=null&&c.status!=='archive'&&inSrc(c)&&((c.ru||'')+(c.en||'')).trim()):cards.filter(isDue)).sort((a,b)=>(a.due_date-b.due_date)||(a.pos-b.pos)).map(c=>c.id);
+function chipsUpdate(){
+  const cn={due:0,all:0,hard:0,easy:0};
+  cards.forEach(x=>{if(!liveC(x))return;cn.all++;if((x.due_date||0)<=Date.now())cn.due++;if(x.last_grade==='hard')cn.hard++;if(x.last_grade==='easy')cn.easy++});
+  document.querySelectorAll('#fltChips .fchip').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.f===flt));b.querySelector('em').textContent=cn[b.dataset.f]});
+}
+function rebuild(shuffle,all,keep){
+  allMode=!!all;if(!keep)passCount=0;
+  let ids=cards.filter(c=>liveC(c)&&inFlt(c,all)).sort((a,b)=>(a.due_date-b.due_date)||(a.pos-b.pos)).map(c=>c.id);
   if(shuffle)for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
   sessionTotal=ids.length;sessionIds=new Set(ids);doneIds=new Set();
   revealed=false;$('card').classList.remove('open');
   curId=ids.length?ids.shift():null;queue=ids;
   renderQuiz();
+}
+function autoLoop(){ // плашка «Love it!» — только после 2 полных проходов и не меньше 10 слов; иначе круг начинается заново
+  if(!cards.some(c=>liveC(c)&&inFlt(c,true)))return false;
+  if(sessionTotal>0)passCount++;
+  if(passCount>=2&&sessionTotal>=10)return false;
+  rebuild(false,true,true);return true;
 }
 function advance(){
   // пропускаем карточки, которые за это время удалили или отправили в архив
@@ -815,7 +885,7 @@ function syncQueue(){ // подтягиваем изменения во врем
   sessionIds.forEach(id=>{if(byId(id).status==='archive')doneIds.add(id)}); // убрано в архив в другом месте — считаем пройденным
   queue=queue.filter(id=>sessionIds.has(id)&&byId(id).status!=='archive'&&id!==curId);
   const have=new Set([...queue,...doneIds]);if(curId!=null)have.add(curId);
-  cards.filter(isDue).sort((a,b)=>(a.due_date-b.due_date)||(a.pos-b.pos)).forEach(c=>{if(!have.has(c.id)){queue.push(c.id);sessionIds.add(c.id)}});
+  cards.filter(c=>liveC(c)&&inFlt(c,allMode)).sort((a,b)=>(a.due_date-b.due_date)||(a.pos-b.pos)).forEach(c=>{if(!have.has(c.id)){queue.push(c.id);sessionIds.add(c.id)}});
   if(curId==null&&!revealed&&queue.length){curId=queue.shift();c_clearPre()}
 }
 function setTxt(id,t){const e=$(id);if(e.textContent===t)return e;const n=e.cloneNode(false);n.textContent=t;e.replaceWith(n);return n} // новый узел — гарантированная перерисовка
@@ -824,11 +894,15 @@ function renderQuiz(){
   if(curId!=null&&!c&&!revealed){advance();return}
   const total=Math.max(sessionIds.size,1);
   const passed=Math.min(doneIds.size,sessionIds.size); // карточка считается пройденной, когда она ушла из очереди (не вернётся в этом сеансе)
-  const done=curId==null;if(done)doneText();
+  chipsUpdate();
+  const done=curId==null;
+  if(done&&autoLoop())return;
+  if(done)doneText();
   $('stage').hidden=done;$('done').hidden=!done;
   $('left').textContent=done?'':'Пройдено: '+passed+' из '+sessionIds.size;
   $('bar').style.width=done?'100%':(passed/total*100)+'%';
   if(done||!c)return;
+  $('rates').classList.toggle('on',revealed);
   // подсветка выбранной оценки (можно исправить, пока карточка не перелистнута)
   const pick=revealed?c._pick:null;
   document.querySelectorAll('.rate').forEach(b=>{
@@ -851,39 +925,37 @@ function renderQuiz(){
   const base=c._pre?{...c,...c._pre}:c;
   ['again','hard','good','easy'].forEach(r=>{
     const t=applyAnkiSM2({...base},r,Date.now());
-    $('sub-'+r).textContent=fmtIn(t.due_date-Date.now());
+    $('sub-'+r).textContent=t.status==='review'?fmtDays(t.interval):fmtIn(t.due_date-Date.now());
   });
 }
-function rate(r){
-  if(advancing)return;
+function reveal(){
+  if(revealed||advancing||curId==null)return;
+  revealed=true;$('card').classList.add('open');renderQuiz();
+}
+function rate(r){ // оценка доступна после переворота карточки; сразу следующая карточка
+  if(advancing||!revealed)return;
   const c=curId!=null?byId(curId):null;
   if(!c)return;
-  if(!c._pre)c._pre={status:c.status,interval:c.interval,repetitions:c.repetitions,ease_factor:c.ease_factor,due_date:c.due_date};
-  else Object.assign(c,c._pre); // повторная оценка: сначала откатываем предыдущую
   queue=queue.filter(id=>id!==c.id);
   applyAnkiSM2(c,r,Date.now());
-  queueSave(c,0,true); // → PUT /words с новыми interval, repetitions, ease_factor, due_date, status
+  if(r==='again'||r==='hard')c.last_grade='hard';else if(r==='easy')c.last_grade='easy';else if(r==='good')c.last_grade='';
+  queueSave(c,0,true); // → PUT /words: interval, repetitions, ease_factor, due_date, status, last_grade
   const again=r!=='archive'&&c.status!=='archive'&&c.due_date-Date.now()<=LEARN_AHEAD; // вернётся в этом сеансе
   if(again)queue.push(c.id);
-  doneIds.add(c.id); // «пройдено» — карточка, на которую ответили хотя бы раз за этот сеанс
-  c._pick=r;
-  revealed=true;$('card').classList.add('open');
+  doneIds.add(c.id);
   const pb=document.querySelector('.rate[data-r="'+r+'"]');
   if(pb){pb.classList.remove('pop');void pb.offsetWidth;pb.classList.add('pop')}
-  renderQuiz();
   if(r==='archive')toast('Слово отправлено в архив');
+  else if(c.last_grade==='hard'&&(r==='again'||r==='hard'))toast('Слово попало в «Трудные»');
+  else if(r==='easy')toast('Слово попало в «Лёгкие»');
   renderHub();
-}
-function next(){
-  if(!revealed)return;
-  $('card').classList.remove('open');
-  advancing=true;
-  setTimeout(()=>{advancing=false;advance()},250);
-  revealed=false;
+  revealed=false;$('card').classList.remove('open');$('rates').classList.remove('on');
+  advancing=true;setTimeout(()=>{advancing=false;advance()},250);
 }
 document.querySelectorAll('.rate').forEach(b=>b.onclick=e=>{rate(b.dataset.r);b.blur()});
-$('card').onclick=()=>{if(revealed)next()};
-$('card').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&revealed){e.preventDefault();next()}};
+$('card').onclick=reveal;
+$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}};
+document.querySelectorAll('#fltChips .fchip').forEach(b=>b.onclick=()=>{flt=b.dataset.f;rebuild()});
 function setLang(l){
   lang=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
   $('langRu').setAttribute('aria-pressed',l==='ru');$('langEn').setAttribute('aria-pressed',l==='en');
@@ -896,8 +968,8 @@ $('shuffle').onclick=()=>{
 $('restart').onclick=()=>{rebuild(false,true)};
 document.addEventListener('keydown',e=>{
   if($('quiz').hidden||/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName))return;
-  if(['1','2','3','4'].includes(e.key))rate(['again','hard','good','easy'][+e.key-1]);
-  else if(revealed&&(e.key===' '||e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();next()}
+  if(!revealed){if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}}
+  else if(['1','2','3','4'].includes(e.key))rate(['again','hard','good','easy'][+e.key-1]);
 });
 
 /* ===== Карточки: плитки и управление списками ===== */
@@ -921,39 +993,36 @@ function stats(){ // слов и «к повторению»: по списка�
 }
 const dueEl=s=>s.total===0?mk('span','due zero','Пока пусто'):s.due===0?mk('span','due zero','На сегодня всё'):mk('span','due',s.due+' к повторению');
 function tile(type,item,s,meta){
-  const isM=type==='main',isL=type==='list',own=isL?item.role==='owner':item.role==='admin';
   const t=mk('div','tile');t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label',item.name);
-  t.append(mk('span','chip',isM?'По умолчанию':(isL?ROLE_LIST:ROLE_GROUP)[item.role]||(isL?'Список':'Группа')),mk('span','go','→'),mk('h3','tile-name',item.name),mk('div','meta',meta));
-  if(!isL&&!isM){const g=ico('users');g.setAttribute('class','ico grp-ico');t.append(g)}
-  const foot=mk('div','tile-foot'),tools=mk('div','tile-tools');
-  foot.append(dueEl(s));
-  if(isL&&own)tools.append(iconBtn('users','Добавить пользователя',()=>inviteSheet(item)));
-  if(!isL&&!isM&&!own)tools.append(miniBtn('Выйти',()=>leaveGroup(item),'leave'));
-  if(isM)tools.append(iconBtn('edit','Переименовать',renameMain));
-  if(own&&!isM)tools.append(iconBtn('edit','Переименовать',()=>renameItem(type,item)),iconBtn('trash','Удалить',()=>deleteItem(type,item),'danger'));
-  foot.append(tools);t.append(foot);
+  if(type==='group'||(type==='list'&&(item.members||[]).length>1)){const g=ico('users');g.setAttribute('class','ico grp-ico');t.append(g)}
+  t.append(mk('h3','tile-name',item.name),mk('div','meta',meta));
+  const foot=mk('div','tile-foot');foot.append(dueEl(s));t.append(foot);
   const open=()=>openScope(type,item.id);
   t.onclick=open;
   t.onkeydown=e=>{if(e.target===t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open()}};
   return t;
 }
 function emptyBox(title,text){const e=mk('div','empty');e.append(mk('b',null,title),mk('span',null,text));return e}
-/* ===== Вкладка «Карточки»: обзор групп и экран группы ===== */
+/* ===== Вкладка «Карточки»: плитки модулей и экран модуля ===== */
 const MAIN_KEY='copure-main-name';
 const mainName=()=>{try{return localStorage.getItem(MAIN_KEY)||'Основной'}catch(e){return 'Основной'}};
 async function renameMain(){const n=await askName('Переименовать модуль','Название',mainName(),'Сохранить');if(n&&n!==mainName()){try{localStorage.setItem(MAIN_KEY,n)}catch(e){}renderHub();renderSrcBar();toast('Переименовано')}}
-let addOpen=false,editMode=false,plusOpen=false;
-let scope=null; // null — обзор; {type:'main'|'list'|'group', id} — открыта группа карточек
+let scope=null,openWord=null,mflt='all'; // scope: null — обзор; {type:'main'|'list'|'group', id} — открыт модуль
 const scopeItem=()=>scope.type==='list'?DATA.lists.find(x=>x.id===scope.id):scope.type==='group'?DATA.groups.find(x=>x.id===scope.id):{name:mainName(),role:'owner'};
 const inScope=c=>{const s=scope||{type:'main'};return s.type==='main'?!c.list_id&&!c.group_id:s.type==='list'?c.list_id===s.id:c.group_id===s.id}
-function openScope(type,id){scope={type,id};editMode=false;plusOpen=false;$('scopeSearch').value='';renderHub();window.scrollTo(0,0)}
+function openScope(type,id){scope={type,id};openWord=null;mflt='all';$('scopeSearch').value='';renderHub();window.scrollTo(0,0)}
 const targetOf=c=>c.list_id?{list_id:c.list_id}:c.group_id?{group_id:c.group_id}:{}; // без обоих — «Основной»
 const dupWord=c=>act(()=>api('/words',{method:'POST',body:{ru:c.ru,en:c.en,ipa:c.ipa||null,note:c.note||null,...targetOf(c)}}),'Карточка скопирована');
 async function delWord(c){if(await ui({title:'Удалить карточку?',text:'«'+(c.ru||c.en||'без названия')+'» исчезнет навсегда.',ok:'Удалить',danger:true}))act(()=>api('/words?id='+encodeURIComponent(c.id),{method:'DELETE'}),'Карточка удалена')}
-function wordCard(c,canW){ // карточка слова в «старом» стиле: русский | English, транскрипция, заметка, кнопки
+const errText=e=>/либо list_id/.test((e&&e.message)||'')?'Сервер ещё старой версии: задеплойте новый worker.js в Cloudflare':(e&&e.message)||'Не удалось добавить';
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+function wordCard(c,canW,keep){ // раскрытая карточка слова: русский | English, транскрипция, заметка, кнопки
   const r=mk('div','qa-card'+(canW?'':' ro'));
-  r.addEventListener('focusin',()=>{clearTimeout(r._h);r.classList.add('open')}); // клик по карточке — правка и кнопки
-  r.addEventListener('focusout',()=>{r._h=setTimeout(()=>r.classList.remove('open'),300)});
+  if(keep)r.classList.add('open');
+  else{
+    r.addEventListener('focusin',()=>{clearTimeout(r._h);r.classList.add('open')});
+    r.addEventListener('focusout',()=>{r._h=setTimeout(()=>r.classList.remove('open'),300)});
+  }
   const ta=(k,ph,cls)=>{const t=document.createElement('textarea');t.rows=1;t.placeholder=ph;t.value=c[k]||'';t.readOnly=!canW||readOnly;t.setAttribute('aria-label',ph);if(cls)t.className=cls;
     t.addEventListener('input',()=>{c[k]=t.value;grow(t);queueSave(c,700,true)});return t};
   const a=mk('div','qa-cell');a.append(mk('label',null,'Русский'),ta('ru','слово или фраза'));
@@ -964,64 +1033,64 @@ function wordCard(c,canW){ // карточка слова в «старом» с
   if(canW){
     const ic=mk('div','wc-icons');ic.append(iconBtn('copy','Дублировать',()=>dupWord(c)),iconBtn('trash','Удалить',()=>delWord(c),'danger'));
     s.append(miniBtn('В архив',()=>setWordStatus(c,'archive')),ic);
+    if(keep)s.append(iconBtn('close','Свернуть',()=>{openWord=null;renderCards()}));
   }
   r.append(a,b);if(canW)r.append(s);return r;
 }
+function rowEl(c,canW){ // компактная строка слова; клик раскрывает карточку для правки
+  const r=mk('div','crow');
+  r.append(mk('span','cr',c.ru||'—'),mk('span','ce',c.en||''));
+  if(c.last_grade){const d=mk('span','dot '+c.last_grade);d.title=c.last_grade==='hard'?'Трудное':'Лёгкое';r.append(d)}
+  if(canW){
+    r.tabIndex=0;r.setAttribute('role','button');
+    const open=()=>{openWord=c.id;renderCards()};
+    r.onclick=open;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+  }
+  return r;
+}
 function renderCards(){
-  const st=stats(),GL=$('gridLists');
-  GL.innerHTML='';
-  const it=scope?scopeItem():null;if(scope&&!it)scope=null;
+  const st=stats(),GL=$('gridLists');GL.innerHTML='';
+  const it=scope?scopeItem():null;if(scope&&!it){scope=null;openWord=null}
   GL.append(tile('main',{id:'main',name:mainName()},st.m||{total:0,due:0},nWords((st.m||{total:0}).total)));
   DATA.lists.forEach(l=>{const s=st['l:'+l.id]||{total:0,due:0};GL.append(tile('list',l,s,nWords(s.total)))});
-  const canW=!scope||scope.type!=='list'||it.role==='owner'||it.role==='editor';
-  $('cardsOverview').hidden=!!scope;$('scopeHead').hidden=!scope;$('wordsBlock').hidden=!scope;
-  const canEdit=!!scope&&canW;
-  const ownL=!!scope&&scope.type==='list'&&it.role==='owner';
-  $('scopeInvite').hidden=!ownL;
-  const ml=scope&&scope.type==='list'?(it.members||[]).slice().sort((x,y)=>(y.role==='owner')-(x.role==='owner')):[],mem=$('scopeMembers');
+  $('hubHead').hidden=!!scope;$('cardsOverview').hidden=!!scope;$('scopeHead').hidden=!scope;$('wordsBlock').hidden=!scope;
+  if(!scope)return;
+  const canW=scope.type!=='list'||it.role==='owner'||it.role==='editor';
+  const ownL=scope.type==='list'&&it.role==='owner';
+  $('scopeName').textContent=it.name;
+  $('scopeFab').hidden=!canW;
+  const ml=scope.type==='list'?(it.members||[]).slice().sort((x,y)=>(y.role==='owner')-(x.role==='owner')):[],mem=$('scopeMembers');
   mem.hidden=!(ml.length>1||ownL);mem.innerHTML='';
   if(!mem.hidden){
     mem.append(mk('span','lbl','В модуле:'));
     ml.forEach(m=>mem.append(mk('span','mchip'+(m.role==='owner'?' owner':''),m.username+(m.role==='owner'?' · владелец':''))));
-    if(ml.length<2)mem.append(mk('span','hint','Пока только вы. Нажмите «Добавить пользователя» и отправьте другу код или ссылку.'));
+    if(ml.length<2)mem.append(mk('span','hint','Пока только вы. В меню модуля нажмите «Добавить пользователя» и отправьте другу код или ссылку.'));
   }
-  $('scopeSub').hidden=!canEdit;$('scopeEdit').textContent=editMode?'Готово':'Редактировать';
-  $('qaForm').hidden=!(scope?(canEdit&&plusOpen):addOpen);
-  $('qaTarget').textContent='Добавляется в: '+(scope?it.name:mainName());
-  if(!scope)return;
-  $('scopeName').textContent=it.name;
+  document.querySelectorAll('#scopeChips .fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===mflt)));
   if($('cardsView').hidden)return; // слова рисуем только на открытой вкладке
-  $('scopeList').classList.toggle('editing',editMode); // «Редактировать» показывает кнопки у всех карточек сразу
   const ae=document.activeElement;if(ae&&ae.tagName==='TEXTAREA'&&ae.closest&&ae.closest('#scopeList'))return; // не мешаем набору текста
   const q=$('scopeSearch').value.trim().toLowerCase(),L=$('scopeList');L.innerHTML='';
-  const ws=cards.filter(c=>c.id!=null&&c.status!=='archive'&&inScope(c)&&(!q||[c.ru,c.en,c.ipa,c.note].join(' ').toLowerCase().includes(q))).reverse();
-  if(!ws.length){L.append(emptyBox(q?'Ничего не найдено':'Пока нет карточек',q?'Попробуйте другой запрос.':'Нажмите «+ Добавить карточку» вверху, чтобы добавить первое слово.'));return}
-  ws.forEach(c=>L.append(wordCard(c,canW)));
+  const ws=cards.filter(c=>c.id!=null&&c.status!=='archive'&&inScope(c)&&(mflt==='all'||c.last_grade===mflt)&&(!q||[c.ru,c.en,c.ipa,c.note].join(' ').toLowerCase().includes(q))).reverse();
+  if(!ws.length){L.append(emptyBox(q?'Ничего не найдено':mflt==='all'?'Пока нет карточек':'Здесь пока пусто',q?'Попробуйте другой запрос.':mflt==='hard'?'Слова, которые ты оценишь как Again или Hard в квизе, появятся здесь.':mflt==='easy'?'Слова, которые ты оценишь как Easy в квизе, появятся здесь.':canW?'Нажмите «+» справа внизу, чтобы добавить первое слово.':'В этом модуле пока нет слов.'));return}
+  ws.forEach(c=>L.append(canW&&openWord===c.id?wordCard(c,true,true):rowEl(c,canW)));
   requestAnimationFrame(()=>L.querySelectorAll('textarea').forEach(grow));
 }
 $('scopeSearch').oninput=renderCards;
-$('scopeBack').onclick=()=>{scope=null;editMode=false;plusOpen=false;renderHub();window.scrollTo(0,0)};
+$('scopeBack').onclick=()=>{scope=null;openWord=null;renderHub();window.scrollTo(0,0)};
 $('scopeLearn').onclick=()=>scope&&openSource(scope.type,scope.id);
-const errText=e=>/либо list_id/.test((e&&e.message)||'')?'Сервер ещё старой версии: задеплойте новый worker.js в Cloudflare':(e&&e.message)||'Не удалось добавить';
-const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
-['qaRu','qaEn','qaIpa','qaNote'].forEach(k=>$(k).addEventListener('input',e=>grow(e.target)));
-$('qaForm').addEventListener('keydown',e=>{ // Enter — дальше/добавить, Shift+Enter — новая строка
-  if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;
-  e.preventDefault();$('qaForm').requestSubmit();
-});
-$('qaClose').onclick=()=>{addOpen=false;plusOpen=false;renderCards()}; // выйти из режима добавления
-$('scopeEdit').onclick=()=>{editMode=!editMode;if(!editMode)plusOpen=false;renderCards()};
+document.querySelectorAll('#scopeChips .fchip').forEach(b=>b.onclick=()=>{mflt=b.dataset.m;openWord=null;renderCards()});
 const pickOptions=()=>[{label:mainName(),value:'main'},...DATA.lists.filter(l=>l.role==='owner'||l.role==='editor').map(l=>({label:l.name,value:'list:'+l.id})),...DATA.groups.map(g=>({label:g.name,value:'group:'+g.id,shared:true}))];
-function pickModule(opts){ // окно «Выберите модуль» в стиле приложения
+function ddItems(){const it=[];let sh=false;pickOptions().forEach(x=>{if(x.shared&&!sh){sh=true;it.push({head:'Общие'})}it.push({label:x.label,value:x.value})});return it}
+function pickModule(opts,title,text){ // выбор из списка в окне приложения (модуль, действие)
   return new Promise(res=>{
     const M=$('modal'),F=$('mFields');let done=false;
-    $('mTitle').textContent='Выберите модуль';$('mText').textContent='Куда внести эту карточку?';$('mText').hidden=false;
+    $('mTitle').textContent=title||'Выберите модуль';$('mText').textContent=text===undefined?'Куда внести эту карточку?':text;$('mText').hidden=!$('mText').textContent;
     $('mErr').textContent='';F.innerHTML='';$('mOk').style.display='none';$('mCancel').textContent='Отмена';
     const fin=v=>{if(done)return;done=true;$('mOk').style.display='';M.close();res(v)};
     const list=mk('div','pick-list');let sh=false;
     opts.forEach(o=>{
       if(o.shared&&!sh){sh=true;list.append(mk('div','pick-head','Общие модули'))}
-      const b=mk('button','pick-opt',o.label);b.type='button';b.onclick=()=>fin(o);list.append(b);
+      const b=mk('button','pick-opt'+(o.danger?' danger':''),o.label);b.type='button';b.onclick=()=>fin(o);list.append(b);
     });
     F.append(list);
     $('mForm').onsubmit=e=>e.preventDefault();
@@ -1031,29 +1100,42 @@ function pickModule(opts){ // окно «Выберите модуль» в ст
     M.showModal();
   });
 }
-$('qaForm').onsubmit=async e=>{ // Enter в «русском» переходит к переводу, Enter в переводе — добавляет
-  e.preventDefault();
+async function addWords(fixed){ // fixed — {type,id} внутри модуля; null — спросить, куда добавить
   if(readOnly){toast('Офлайн: изменения недоступны');return}
-  const ru=$('qaRu').value.trim(),en=$('qaEn').value.trim();
-  if(!ru){$('qaRu').focus();return}
-  if(!en){$('qaEn').focus();return}
-  const body={ru,en,ipa:$('qaIpa').value.trim()||null,note:$('qaNote').value.trim()||null};
-  let tv,tl='';
-  if(scope)tv=scope.type==='main'?'main':scope.type+':'+scope.id;
-  else{ // из обзора: если есть из чего выбирать — спрашиваем, в какой модуль внести
-    const opts=pickOptions();
-    if(opts.length>1){const r=await pickModule(opts);if(!r)return;tv=r.value;tl=r.label}else tv='main';
+  const items=ddItems();
+  let tgt=fixed?(fixed.type==='main'?'main':fixed.type+':'+fixed.id):'main';
+  const fname=fixed?scopeItem().name:'';
+  for(;;){ // окно открывается снова, пока не нажмут «Готово»
+    const f=[{name:'ru',label:'Русский',required:true,placeholder:'слово или фраза'},{name:'en',label:'English',required:true,placeholder:'перевод'},{name:'ipa',label:'Транскрипция',placeholder:'[транскрипция] — необязательно'},{name:'note',label:'Заметка',multiline:true,placeholder:'пример, нюанс — необязательно'}];
+    if(!fixed&&items.filter(x=>x.value).length>1)f.unshift({name:'t',label:'Куда добавить',dd:{items,value:tgt}});
+    const r=await ui({title:'Новая карточка',text:fixed?'Добавится в «'+fname+'»':'',fields:f,ok:'Добавить',cancel:'Готово'});
+    if(!r)break;
+    if(r.t)tgt=r.t;
+    const body={ru:r.ru,en:r.en,ipa:r.ipa||null,note:r.note||null};
+    if(tgt.indexOf('list:')===0)body.list_id=tgt.slice(5);else if(tgt.indexOf('group:')===0)body.group_id=tgt.slice(6);
+    try{const x=await api('/words',{method:'POST',body});cards.push(fromWord(x.word,cards.length));scheduleBackup();renderHub();toast('Добавлено')}
+    catch(e){if(e&&e.status===401)return;toast(errText(e),6000);break}
   }
-  if(tv.indexOf('list:')===0)body.list_id=tv.slice(5);else if(tv.indexOf('group:')===0)body.group_id=tv.slice(6);
-  $('qaBtn').disabled=true;
-  try{
-    const r=await api('/words',{method:'POST',body});
-    cards.push(fromWord(r.word,cards.length));scheduleBackup();renderHub();
-    ['qaRu','qaEn','qaIpa','qaNote'].forEach(k=>{$(k).value='';grow($(k))});
-    $('qaRu').focus();
-    if(tl)toast('Добавлено в «'+tl+'»');
-  }catch(err){if(!(err&&err.status===401))toast(errText(err),6000)}
-  $('qaBtn').disabled=false;
+}
+$('scopeFab').onclick=()=>{if(scope)addWords(scope)};
+$('plusBtn').onclick=async()=>{
+  const r=await pickModule([{label:'Новая карточка',value:'card'},{label:'Новый модуль',value:'mod'},{label:'Ввести код от друга',value:'join'}],'Что добавить','');
+  if(!r)return;
+  if(r.value==='card')addWords(null);else if(r.value==='mod')newModule();else askJoin();
+};
+$('scopeMenu').onclick=async()=>{
+  if(!scope)return;
+  const it=scopeItem(),isM=scope.type==='main',own=scope.type==='list'?it.role==='owner':isM;
+  const o=[];
+  if(own)o.push({label:'Переименовать',value:'ren'});
+  if(scope.type==='list'&&own)o.push({label:'Добавить пользователя',value:'inv'});
+  if(scope.type==='group'&&it.role!=='admin')o.push({label:'Выйти из модуля',value:'leave',danger:true});
+  if(!isM&&own)o.push({label:'Удалить модуль',value:'del',danger:true});
+  if(!o.length){toast('Для этого модуля нет действий');return}
+  const r=await pickModule(o,it.name,'');
+  if(!r)return;
+  if(r.value==='ren')isM?renameMain():renameItem(scope.type,it);
+  else if(r.value==='inv')inviteSheet(it);else if(r.value==='leave')leaveGroup(it);else if(r.value==='del')deleteItem(scope.type,it);
 };
 
 /* ===== Своё выпадающее меню и окно-форма ===== */
@@ -1128,7 +1210,7 @@ async function act(fn,ok,notFound){
   catch(e){if(e&&e.status===401)return;toast(e&&e.status===404&&notFound?notFound:(e&&e.message)||'Ошибка',5000)}
 }
 const pathOf=t=>t==='list'?'/lists':'/groups';
-$('newList').onclick=async()=>{const n=await askName('Новый модуль','Название','','Создать','Например, Английский');if(n)act(()=>api('/lists',{method:'POST',body:{name:n}}),'Модуль создан')};
+async function newModule(){const n=await askName('Новый модуль','Название','','Создать','Например, Английский');if(n)act(()=>api('/lists',{method:'POST',body:{name:n}}),'Модуль создан')}
 async function inviteSheet(list){ // код и ссылка для друга
   if(readOnly){toast('Офлайн: изменения недоступны');return}
   let code=list.invite_code;
@@ -1137,7 +1219,7 @@ async function inviteSheet(list){ // код и ссылка для друга
   const link=location.origin+location.pathname+'?join='+code,can=!!navigator.share;
   const ok=await ui({title:'Добавить пользователя',text:'Отправьте другу код или ссылку. Он вставит их в своём аккаунте — модуль «'+list.name+'» появится у него, а его ник вы увидите в модуле.',fields:[{name:'code',label:'Код приглашения',value:code,readonly:true},{name:'link',label:'Ссылка',value:link,readonly:true}],ok:can?'Поделиться':'Скопировать ссылку',cancel:'Закрыть'});
   if(!ok)return;
-  if(can){try{await navigator.share({title:'Copure',text:'Присоединяйся к модулю «'+list.name+'» в Copure',url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(can){try{await navigator.share({title:'CAYO’CO',text:'Присоединяйся к модулю «'+list.name+'» в CAYO’CO',url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(link);toast('Ссылка скопирована')}catch(e){toast('Скопируйте ссылку вручную')}
 }
 async function joinByCode(raw){
@@ -1151,8 +1233,6 @@ async function joinByCode(raw){
   }catch(e){if(e&&e.status===401)return;toast(e&&e.status===404?'Код не найден. Проверьте и попробуйте снова':(e&&e.message)||'Не удалось присоединиться',5000)}
 }
 async function askJoin(pre){const c=await askName('Ввести код от друга','Код или ссылка',pre||'','Присоединиться','Вставьте код или ссылку');if(c)joinByCode(c)}
-$('joinGroup').onclick=()=>askJoin();
-$('scopeInvite').onclick=()=>{if(scope&&scope.type==='list')inviteSheet(scopeItem())};
 let pendingJoin=null;try{pendingJoin=new URLSearchParams(location.search).get('join');if(pendingJoin)history.replaceState(null,'',location.pathname)}catch(e){} // вход по ссылке от друга
 async function renameItem(t,i){const n=await askName('Переименовать','Название',i.name,'Сохранить');if(n&&n!==i.name)act(()=>api(pathOf(t),{method:'PUT',body:{id:i.id,name:n}}),'Переименовано')}
 async function deleteItem(t,i){if(await ui({title:'Удалить «'+i.name+'»?',text:'Вместе с ним удалятся все слова. Это действие нельзя отменить.',ok:'Удалить',danger:true}))act(()=>api(pathOf(t)+'?id='+encodeURIComponent(i.id),{method:'DELETE'}),'Удалено')}
@@ -1188,24 +1268,25 @@ function setSource(type,id){
 }
 function openSource(type,id){setSource(type,id);tab('quiz')}
 $('doneAgain').onclick=()=>rebuild(false,true); // «Пройти заново» — все слова набора
-$('doneAdd').onclick=()=>{tab('cards');addOpen=true;renderCards();setTimeout(()=>$('qaRu').focus(),0)}; // «Создать свою первую карточку»
+$('doneAdd').onclick=()=>{tab('cards');addWords(null)}; // «Создать свою первую карточку»
 function doneText(){
   let t='Love it!',p='Ты сделал достаточно на сегодня. Проверь себя через время';
   if(!src){t='Выбери, что учить';p='Выбери модуль или группу сверху.'}
   else if(!cards.some(inSrc)){t='Здесь пока пусто:';p='добавь свою первую карточку'}
+  else if(!cards.some(c=>liveC(c)&&inFlt(c,true))){t='Здесь пока пусто';p=flt==='hard'?'Слова, которые ты оценишь как Again или Hard, появятся здесь':flt==='easy'?'Слова, которые ты оценишь как Easy, появятся здесь':'добавь свою первую карточку'}
   const blank=!cards.some(c=>c.id!=null); // у нового пользователя ещё нет ни одной карточки
   if(blank){t='Hi, lovely!';p='Чтобы начать изучение, добавь первую карточку'}
-  $('doneT').textContent=t;$('doneP').textContent=p;$('doneAdd').hidden=!blank;$('doneAgain').hidden=blank||!src||!cards.some(c=>c.id!=null&&c.status!=='archive'&&inSrc(c));$('quiz').classList.toggle('blank',blank);
+  $('doneT').textContent=t;$('doneP').textContent=p;$('doneAdd').hidden=!blank;$('doneAgain').hidden=blank||!src||!cards.some(c=>liveC(c)&&inFlt(c,true));$('quiz').classList.toggle('blank',blank);
 }
 
 /* ===== Слова: редактор (модалка) и архив ===== */
 const ED=$('editor');let edDirty=false;
-function wordRow(c,btn,fn,label){
+function wordRow(c,btn,fn,label,btn2,fn2){
   const r=mk('div','wrow'),w=mk('div','w'),a=mk('div','wrow-actions');
   w.append(mk('b',null,c.ru||c.en||'—'));
   const sub=[c.en,c.ipa].filter(Boolean).join(' · ');if(sub)w.append(mk('span',null,sub));
   if(label)w.append(mk('span',null,label));
-  if(btn)a.append(miniBtn(btn,fn));r.append(w,a);return r;
+  if(btn)a.append(miniBtn(btn,fn));if(btn2)a.append(miniBtn(btn2,fn2,'leave'));r.append(w,a);return r;
 }
 function setWordStatus(c,st){
   if(readOnly){toast('Офлайн: изменения недоступны');return}
@@ -1225,7 +1306,7 @@ function renderArchive(){
   const arch=cards.filter(c=>c.id!=null&&c.status==='archive');
   if(!arch.length){A.append(emptyBox('Архив пуст','Слова, отправленные в архив, появятся здесь.'));return}
   const nm=c=>c.list_id?(DATA.lists.find(l=>l.id===c.list_id)||{}).name:c.group_id?(DATA.groups.find(g=>g.id===c.group_id)||{}).name:mainName();
-  arch.forEach(c=>A.append(wordRow(c,'Вернуть',()=>setWordStatus(c,'new'),nm(c))));
+  arch.forEach(c=>A.append(wordRow(c,'Вернуть',()=>setWordStatus(c,'new'),nm(c),'Удалить',()=>delWord(c))));
 }
 function renderHub(){renderCards();renderArchive();if(ED.open)renderEditor()}
 $('edClose').onclick=()=>ED.close();
@@ -1235,20 +1316,15 @@ $('edSearch').oninput=renderEditor;
 $('edBody').onscroll=e=>$('toTop').classList.toggle('show',e.target.scrollTop>240);
 $('toTop').onclick=()=>$('edBody').scrollTo({top:0,behavior:'smooth'});
 $('edImport').onclick=()=>toast('Импорт подключим следующим шагом'); // пока только визуально
-$('addCard').onclick=()=>{ // форма добавления — как внутри модуля; по умолчанию в «Основной»
-  if(scope){const it=scopeItem();if(scope.type==='list'&&it.role!=='owner'&&it.role!=='editor'){toast('В этот модуль нельзя добавлять слова');return}plusOpen=!plusOpen;renderCards();$('qaRu').focus();return}
-  addOpen=!addOpen;renderCards();
-  if(addOpen)$('qaRu').focus();
-};
 
 /* ===== Вкладки и логотип ===== */
 const TABS={quiz:'quiz',cards:'cardsView',archive:'archiveView'};
 function tab(n){
   if(ED.open)ED.close();
-  scope=null;addOpen=false;editMode=false;plusOpen=false; // при смене вкладки открытый модуль закрывается
+  scope=null;openWord=null; // при смене вкладки открытый модуль закрывается
   Object.keys(TABS).forEach(t=>{$(TABS[t]).hidden=t!==n;$('tab-'+t).setAttribute('aria-selected',t===n)});
   $('edSearch').value='';$('scopeSearch').value=''; // поиск очищается при смене вкладки
-  if(n==='quiz'){if(curId==null&&!revealed)rebuild();else{syncQueue();renderQuiz()}}
+  if(n==='quiz'){if(curId==null&&!revealed&&$('done').hidden)rebuild();else{syncQueue();renderQuiz()}}
   else renderHub();
   window.scrollTo(0,0);
 }
@@ -1264,13 +1340,13 @@ $('logo').onclick=()=>{
 function applyTheme(t,save){
   document.documentElement.setAttribute('data-theme',t);
   const m=$('themeColor');if(m)m.setAttribute('content',t==='dark'?'#131312':'#f7f7f2');
-  if(save){try{localStorage.setItem('cumshot-theme',t)}catch(e){}}
+  if(save){try{localStorage.setItem('cayoco-theme',t)}catch(e){}}
 }
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
 applyTheme(document.documentElement.getAttribute('data-theme')||'light',false);
 try{
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{
-    let saved=null;try{saved=localStorage.getItem('cumshot-theme')}catch(x){}
+    let saved=null;try{saved=localStorage.getItem('cayoco-theme')}catch(x){}
     if(!saved)applyTheme(e.matches?'dark':'light',false);
   });
 }catch(e){}
