@@ -465,6 +465,19 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
 #loader span:last-child{font-style:italic}
 body.loading #loader{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 250px);min-height:calc(100dvh - 250px);padding:0 20px}
 @media(max-width:680px){#loader{font-size:32px;line-height:1.1;padding:0 20px}}
+/* --- итог квиза --- */
+.done-stat{display:inline-block;margin-top:16px;padding:6px 16px;border-radius:999px;border:1px solid var(--grey);font-size:14px;font-weight:500}
+.done-stat[hidden],#doneOther[hidden],.done p[hidden]{display:none}
+.done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.done-actions #doneAdd,.done-actions #doneAgain{margin-top:0}
+/* --- чипы оценок --- */
+.fchip{flex:none}
+.fchip[data-f=again]::before,.fchip[data-m=again]::before,.fchip[data-f=hard]::before,.fchip[data-m=hard]::before,.fchip[data-f=good]::before,.fchip[data-m=good]::before,.fchip[data-f=easy]::before,.fchip[data-m=easy]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.fchip[data-f=again]::before,.fchip[data-m=again]::before,.dot.again{background:#d9857d}
+.fchip[data-f=hard]::before,.fchip[data-m=hard]::before,.dot.hard{background:#e0b45a}
+.fchip[data-f=good]::before,.fchip[data-m=good]::before,.dot.good{background:#9c8fc4}
+.fchip[data-f=easy]::before,.fchip[data-m=easy]::before,.dot.easy{background:#6fae92}
+@media(max-width:680px){.fchips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.fchips::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body class="loading">
@@ -472,7 +485,7 @@ body.loading #loader{display:flex;flex-direction:column;align-items:center;justi
   <div class="logo" id="logo" title="CAYO’CO / beta"><span class="f">CAYO<span class="ap">’</span>CO</span><span class="b">beta</span></div>
   <nav role="tablist">
     <button role="tab" id="tab-quiz" aria-selected="true">Учить</button>
-    <button role="tab" id="tab-cards" aria-selected="false">Карточки</button>
+    <button role="tab" id="tab-cards" aria-selected="false">Модули</button>
     <button role="tab" id="tab-archive" aria-selected="false">Архив</button>
   </nav>
   <button class="theme" id="theme" aria-label="Тёмная или светлая тема" title="Тёмная / светлая тема">
@@ -538,8 +551,10 @@ body.loading #loader{display:flex;flex-direction:column;align-items:center;justi
     <div class="fchips" id="fltChips" role="group" aria-label="Что учить">
       <button class="fchip" data-f="due" aria-pressed="true">Сегодня <em></em></button>
       <button class="fchip" data-f="all" aria-pressed="false">Все <em></em></button>
-      <button class="fchip" data-f="hard" aria-pressed="false">Трудные <em></em></button>
-      <button class="fchip" data-f="easy" aria-pressed="false">Лёгкие <em></em></button>
+      <button class="fchip" data-f="again" aria-pressed="false">Again <em></em></button>
+      <button class="fchip" data-f="hard" aria-pressed="false">Hard <em></em></button>
+      <button class="fchip" data-f="good" aria-pressed="false">Good <em></em></button>
+      <button class="fchip" data-f="easy" aria-pressed="false">Easy <em></em></button>
     </div>
     <div class="seg" role="group" aria-label="Язык лицевой стороны">
       <button id="langRu" aria-pressed="true">RU</button>
@@ -572,15 +587,19 @@ body.loading #loader{display:flex;flex-direction:column;align-items:center;justi
     <div class="done" id="done" hidden>
       <h2 id="doneT">На сегодня всё!</h2>
       <p id="doneP">Новые карточки появятся, когда подойдёт их срок.</p>
-      <button class="pill solid" id="doneAdd" type="button" hidden>Создать свою первую карточку</button>
-      <button class="pill solid" id="doneAgain" type="button" hidden>Пройти заново</button>
+      <div class="done-stat" id="doneStat" hidden></div>
+      <div class="done-actions">
+        <button class="pill solid" id="doneAdd" type="button" hidden>Создать свою первую карточку</button>
+        <button class="pill solid" id="doneAgain" type="button" hidden>Пройти заново</button>
+        <button class="pill" id="doneOther" type="button" hidden>Учить другой модуль</button>
+      </div>
     </div>
   </section>
 
   <!-- ============ КАРТОЧКИ ============ -->
   <section id="cardsView" class="hub" hidden>
     <div class="hub-head" id="hubHead">
-      <h1>Карточки</h1>
+      <h1>Модули</h1>
       <button class="round-btn" id="plusBtn" type="button" aria-label="Добавить" title="Добавить"><svg class="ico"><use href="#i-plus"/></svg></button>
     </div>
     <div class="scope-head" id="scopeHead" hidden>
@@ -600,8 +619,10 @@ body.loading #loader{display:flex;flex-direction:column;align-items:center;justi
         <label class="search"><svg class="ico"><use href="#i-search"/></svg><input id="scopeSearch" type="search" placeholder="Поиск по словам" aria-label="Поиск по словам" autocomplete="off"></label>
         <div class="fchips" id="scopeChips" role="group" aria-label="Фильтр слов">
           <button class="fchip" data-m="all" aria-pressed="true">Все</button>
-          <button class="fchip" data-m="hard" aria-pressed="false">Трудные</button>
-          <button class="fchip" data-m="easy" aria-pressed="false">Лёгкие</button>
+          <button class="fchip" data-m="again" aria-pressed="false">Again</button>
+          <button class="fchip" data-m="hard" aria-pressed="false">Hard</button>
+          <button class="fchip" data-m="good" aria-pressed="false">Good</button>
+          <button class="fchip" data-m="easy" aria-pressed="false">Easy</button>
         </div>
         <div id="scopeList"></div>
       </div>
@@ -852,28 +873,22 @@ const inSrc=c=>!!src&&(src.type==='all'||(src.type==='main'?!c.list_id&&!c.group
 const dueBase=c=>c.id!=null&&c.status!=='archive'&&(c.due_date||0)<=Date.now()&&((c.ru||'')+(c.en||'')).trim();
 const isDue=c=>dueBase(c)&&inSrc(c); // в квиз попадают только слова выбранного списка/группы
 const liveC=c=>c.id!=null&&c.status!=='archive'&&inSrc(c)&&((c.ru||'')+(c.en||'')).trim();
-let flt='due',passCount=0; // flt: 'due' | 'all' | 'hard' | 'easy'
+let flt='due',passCount=0,passCounted=false; // flt: 'due' | 'all' | 'hard' | 'easy'
 const inFlt=(c,all)=>flt==='due'?(all||(c.due_date||0)<=Date.now()):flt==='all'?true:c.last_grade===flt;
 let allMode=false; // true — сеанс по всем словам набора (после «Заново»)
 function chipsUpdate(){
-  const cn={due:0,all:0,hard:0,easy:0};
-  cards.forEach(x=>{if(!liveC(x))return;cn.all++;if((x.due_date||0)<=Date.now())cn.due++;if(x.last_grade==='hard')cn.hard++;if(x.last_grade==='easy')cn.easy++});
+  const cn={due:0,all:0,again:0,hard:0,good:0,easy:0};
+  cards.forEach(x=>{if(!liveC(x))return;cn.all++;if((x.due_date||0)<=Date.now())cn.due++;if(cn[x.last_grade]!==undefined&&x.last_grade!=='due'&&x.last_grade!=='all')cn[x.last_grade]++});
   document.querySelectorAll('#fltChips .fchip').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.f===flt));b.querySelector('em').textContent=cn[b.dataset.f]});
 }
 function rebuild(shuffle,all,keep){
-  allMode=!!all;if(!keep)passCount=0;
+  allMode=!!all;passCounted=false;if(!keep)passCount=0;
   let ids=cards.filter(c=>liveC(c)&&inFlt(c,all)).sort((a,b)=>(a.due_date-b.due_date)||(a.pos-b.pos)).map(c=>c.id);
   if(shuffle)for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
   sessionTotal=ids.length;sessionIds=new Set(ids);doneIds=new Set();
   revealed=false;$('card').classList.remove('open');
   curId=ids.length?ids.shift():null;queue=ids;
   renderQuiz();
-}
-function autoLoop(){ // плашка «Love it!» — только после 2 полных проходов и не меньше 10 слов; иначе круг начинается заново
-  if(!cards.some(c=>liveC(c)&&inFlt(c,true)))return false;
-  if(sessionTotal>0)passCount++;
-  if(passCount>=2&&sessionTotal>=10)return false;
-  rebuild(false,true,true);return true;
 }
 function advance(){
   // пропускаем карточки, которые за это время удалили или отправили в архив
@@ -902,7 +917,7 @@ function renderQuiz(){
   const passed=Math.min(doneIds.size,sessionIds.size); // карточка считается пройденной, когда она ушла из очереди (не вернётся в этом сеансе)
   chipsUpdate();
   const done=curId==null;
-  if(done&&autoLoop())return;
+  if(done&&!passCounted&&sessionTotal>0){passCounted=true;passCount++} // круг пройден
   if(done)doneText();
   $('stage').hidden=done;$('done').hidden=!done;
   $('left').textContent=done?'':'Пройдено: '+passed+' из '+sessionIds.size;
@@ -944,7 +959,7 @@ function rate(r){ // оценка доступна после переворот
   if(!c)return;
   queue=queue.filter(id=>id!==c.id);
   applyAnkiSM2(c,r,Date.now());
-  if(r==='again'||r==='hard')c.last_grade='hard';else if(r==='easy')c.last_grade='easy';else if(r==='good')c.last_grade='';
+  if(r!=='archive')c.last_grade=r; // последняя оценка: again | hard | good | easy
   queueSave(c,0,true); // → PUT /words: interval, repetitions, ease_factor, due_date, status, last_grade
   const again=r!=='archive'&&c.status!=='archive'&&c.due_date-Date.now()<=LEARN_AHEAD; // вернётся в этом сеансе
   if(again)queue.push(c.id);
@@ -952,8 +967,6 @@ function rate(r){ // оценка доступна после переворот
   const pb=document.querySelector('.rate[data-r="'+r+'"]');
   if(pb){pb.classList.remove('pop');void pb.offsetWidth;pb.classList.add('pop')}
   if(r==='archive')toast('Слово отправлено в архив');
-  else if(c.last_grade==='hard'&&(r==='again'||r==='hard'))toast('Слово попало в «Трудные»');
-  else if(r==='easy')toast('Слово попало в «Лёгкие»');
   renderHub();
   revealed=false;$('card').classList.remove('open');$('rates').classList.remove('on');
   advancing=true;setTimeout(()=>{advancing=false;advance()},250);
@@ -1046,7 +1059,7 @@ function wordCard(c,canW,keep){ // раскрытая карточка слов�
 function rowEl(c,canW){ // компактная строка слова; клик раскрывает карточку для правки
   const r=mk('div','crow');
   r.append(mk('span','cr',c.ru||'—'),mk('span','ce',c.en||''));
-  if(c.last_grade){const d=mk('span','dot '+c.last_grade);d.title=c.last_grade==='hard'?'Трудное':'Лёгкое';r.append(d)}
+  if(gradeName[c.last_grade]){const d=mk('span','dot '+c.last_grade);d.title=gradeName[c.last_grade];r.append(d)}
   if(canW){
     r.tabIndex=0;r.setAttribute('role','button');
     const open=()=>{openWord=c.id;renderCards()};
@@ -1064,6 +1077,8 @@ function renderCards(){
   const canW=scope.type!=='list'||it.role==='owner'||it.role==='editor';
   const ownL=scope.type==='list'&&it.role==='owner';
   $('scopeName').textContent=it.name;
+  const dn=cards.filter(c=>c.id!=null&&c.status!=='archive'&&inScope(c)&&(c.due_date||0)<=Date.now()&&((c.ru||'')+(c.en||'')).trim()).length;
+  $('scopeLearn').textContent='Учить'+(dn?' · '+dn:'');
   $('scopeFab').hidden=!canW;
   const ml=scope.type==='list'?(it.members||[]).slice().sort((x,y)=>(y.role==='owner')-(x.role==='owner')):[],mem=$('scopeMembers');
   mem.hidden=!(ml.length>1||ownL);mem.innerHTML='';
@@ -1077,7 +1092,7 @@ function renderCards(){
   const ae=document.activeElement;if(ae&&ae.tagName==='TEXTAREA'&&ae.closest&&ae.closest('#scopeList'))return; // не мешаем набору текста
   const q=$('scopeSearch').value.trim().toLowerCase(),L=$('scopeList');L.innerHTML='';
   const ws=cards.filter(c=>c.id!=null&&c.status!=='archive'&&inScope(c)&&(mflt==='all'||c.last_grade===mflt)&&(!q||[c.ru,c.en,c.ipa,c.note].join(' ').toLowerCase().includes(q))).reverse();
-  if(!ws.length){L.append(emptyBox(q?'Ничего не найдено':mflt==='all'?'Пока нет карточек':'Здесь пока пусто',q?'Попробуйте другой запрос.':mflt==='hard'?'Слова, которые ты оценишь как Again или Hard в квизе, появятся здесь.':mflt==='easy'?'Слова, которые ты оценишь как Easy в квизе, появятся здесь.':canW?'Нажмите «+» справа внизу, чтобы добавить первое слово.':'В этом модуле пока нет слов.'));return}
+  if(!ws.length){L.append(emptyBox(q?'Ничего не найдено':mflt==='all'?'Пока нет карточек':'Здесь пока пусто',q?'Попробуйте другой запрос.':gradeName[mflt]?'Слова, которые ты оценишь как '+gradeName[mflt]+' в квизе, появятся здесь.':canW?'Нажмите «+» справа внизу, чтобы добавить первое слово.':'В этом модуле пока нет слов.'));return}
   ws.forEach(c=>L.append(canW&&openWord===c.id?wordCard(c,true,true):rowEl(c,canW)));
   requestAnimationFrame(()=>L.querySelectorAll('textarea').forEach(grow));
 }
@@ -1273,16 +1288,38 @@ function setSource(type,id){
   renderSrcBar();rebuild();
 }
 function openSource(type,id){setSource(type,id);tab('quiz')}
-$('doneAgain').onclick=()=>rebuild(false,true); // «Пройти заново» — все слова набора
+$('doneAgain').onclick=()=>rebuild(false,true,true); // «Пройти заново» — все слова набора (счёт кругов продолжается)
+$('doneOther').onclick=async()=>{ // «Учить другой модуль»
+  const o=otherSources();if(!o.length)return;
+  const r=await pickModule(o,'Учить другой модуль','Что учить дальше?');if(!r)return;
+  const i=r.value.indexOf(':');setSource(i<0?r.value:r.value.slice(0,i),i<0?r.value:r.value.slice(i+1));
+};
 $('doneAdd').onclick=()=>{tab('cards');addWords(null)}; // «Создать свою первую карточку»
+const gradeName={again:'Again',hard:'Hard',good:'Good',easy:'Easy'};
+function otherSources(){ // что можно учить вместо текущего модуля
+  const o=[{label:mainName(),value:'main'},...DATA.lists.map(l=>({label:l.name,value:'list:'+l.id})),...DATA.groups.map(g=>({label:g.name,value:'group:'+g.id,shared:true}))];
+  return o.filter(x=>x.value!==srcVal(src));
+}
 function doneText(){
-  let t='Love it!',p='Ты сделал достаточно на сегодня. Проверь себя через время';
-  if(!src){t='Выбери, что учить';p='Выбери модуль или группу сверху.'}
-  else if(!cards.some(inSrc)){t='Здесь пока пусто:';p='добавь свою первую карточку'}
-  else if(!cards.some(c=>liveC(c)&&inFlt(c,true))){t='Здесь пока пусто';p=flt==='hard'?'Слова, которые ты оценишь как Again или Hard, появятся здесь':flt==='easy'?'Слова, которые ты оценишь как Easy, появятся здесь':'добавь свою первую карточку'}
-  const blank=!cards.some(c=>c.id!=null); // у нового пользователя ещё нет ни одной карточки
+  const blank=!cards.some(c=>c.id!=null);
+  const has=!!src&&cards.some(c=>liveC(c)&&inFlt(c,true)); // в текущем модуле и фильтре есть слова
+  const size=sessionIds.size,passed=Math.min(doneIds.size,size);
+  let t,p,again=false,againTxt='Пройти заново',stat=false;
   if(blank){t='Hi, lovely!';p='Чтобы начать изучение, добавь первую карточку'}
-  $('doneT').textContent=t;$('doneP').textContent=p;$('doneAdd').hidden=!blank;$('doneAgain').hidden=blank||!src||!cards.some(c=>liveC(c)&&inFlt(c,true));$('quiz').classList.toggle('blank',blank);
+  else if(!src){t='Выбери, что учить';p='Выбери модуль сверху.'}
+  else if(!cards.some(inSrc)){t='Здесь пока пусто:';p='добавь свою первую карточку'}
+  else if(!has){t='Здесь пока пусто';p=gradeName[flt]?'Слова, которые ты оценишь как '+gradeName[flt]+', появятся здесь':'добавь свою первую карточку'}
+  else if(size>0){
+    again=true;stat=true;
+    if(passCount>=2&&size>=10){t='Love it!';p='Ты сделал достаточно на сегодня. Проверь себя через время'}
+    else{t='Круг пройден!';p=''}
+  }else{t='Пока повторять нечего';p='Слова вернутся, когда подойдёт их срок.';again=true;againTxt='Повторить все слова'}
+  $('doneT').textContent=t;$('doneP').textContent=p;$('doneP').hidden=!p;
+  $('doneStat').hidden=!stat;if(stat)$('doneStat').textContent='Пройдено '+passed+' из '+size;
+  $('doneAdd').hidden=!blank;
+  $('doneAgain').hidden=!again;$('doneAgain').textContent=againTxt;
+  $('doneOther').hidden=!(again&&!!src&&src.type!=='all'&&otherSources().length>0); // только если учили один модуль
+  $('quiz').classList.toggle('blank',blank);
 }
 
 /* ===== Слова: редактор (модалка) и архив ===== */
