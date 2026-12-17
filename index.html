@@ -417,8 +417,8 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
 .pick-opt:hover,.pick-opt:focus-visible{border-color:var(--black);background:var(--paper);outline:0}
 .pick-head{padding:8px 4px 0;font-size:13px;opacity:.5}
 /* --- логотип CAYO’CO --- */
-.logo .f{letter-spacing:.07em}
-.logo .f .ap{position:relative;left:0;top:-.02em;height:auto;display:inline;margin:0 .08em 0 .02em;font-size:1.08em;transition:none}
+.logo .f{font-size:33px;letter-spacing:-.03em}
+.logo .f .ap{position:relative;left:0;top:0;height:auto;display:inline;margin:0 .02em 0 .01em;font-size:1em;transition:none}
 /* --- квиз: фильтры и высота карточки --- */
 .fchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:760px}
 .fchip{padding:7px 12px;border-radius:999px;border:1px solid var(--grey);background:var(--white);font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
@@ -459,6 +459,12 @@ textarea.p,textarea.note,.field,.search input{font-size:16px!important}
 .fab:hover{background:var(--lilac);color:var(--on-lilac);transform:scale(1.06)}
 .fab .ico{width:24px;height:24px;stroke-width:2}
 .pick-opt.danger{color:var(--wine)}
+/* --- экран загрузки как в макете --- */
+#loader{font-style:normal;font-size:clamp(32px,4.2vw,46px);line-height:1.1}
+#loader span{display:block}
+#loader span:last-child{font-style:italic}
+body.loading #loader{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 250px);min-height:calc(100dvh - 250px);padding:0 20px}
+@media(max-width:680px){#loader{font-size:32px;line-height:1.1;padding:0 20px}}
 </style>
 </head>
 <body class="loading">
@@ -757,7 +763,7 @@ async function api(path,opt={}){
   const token=getToken();
   if(opt.body!==undefined)headers['Content-Type']='application/json';
   if(token&&!opt.public)headers['Authorization']='Bearer '+token;
-  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),opt.public?8000:15000); // вход — короткий таймаут
   let r;
   try{
     r=await fetch(WORKER_URL+path,{method:opt.method||'GET',headers,body:opt.body!==undefined?JSON.stringify(opt.body):undefined,signal:ctl.signal});
@@ -1384,10 +1390,14 @@ function onUnauthorized(){
   setToken(null);resetState();clearBackup();
   showAuth('Сессия закончилась — войди заново');
 }
+const NET_MSG='Нет связи с сервером. Проверь интернет и попробуй ещё раз';
+window.addEventListener('offline',()=>{if(document.body.className==='auth')$('authErr').textContent=NET_MSG}); // пропал интернет на экране входа — сразу сообщаем
+window.addEventListener('online',()=>{if($('authErr').textContent===NET_MSG)$('authErr').textContent=''});
 $('authForm').onsubmit=async e=>{
   e.preventDefault();
   const username=$('aUser').value.trim(),password=$('aPass').value;
   if(!username||!password){$('authErr').textContent='Введи логин и пароль';return}
+  if(navigator.onLine===false){$('authErr').textContent=NET_MSG;return} // без интернета не ждём таймаут
   $('authBtn').disabled=true;$('authErr').textContent='';
   try{
     const r=await api(authMode==='login'?'/login':'/register',{method:'POST',body:{username,password},public:true});
@@ -1396,7 +1406,7 @@ $('authForm').onsubmit=async e=>{
     $('aPass').value='';
     start(); // сразу делаем GET /data
   }catch(err){
-    $('authErr').textContent=err instanceof ApiError?err.message:'Нет связи с сервером. Проверь интернет и попробуй ещё раз';
+    $('authErr').textContent=err instanceof ApiError?err.message:NET_MSG;
   }
   $('authBtn').disabled=false;
 };
